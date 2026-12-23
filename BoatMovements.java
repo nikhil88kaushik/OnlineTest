@@ -1,48 +1,26 @@
-/* Note: Testdome validation seems to be broken as this returns the intended answer(true, false, false)  */
-public class BoatMovements {
-    /**
-     * @return boolean The destination is reachable or not
-     */
-    public static boolean canTravelTo(boolean[][] gameMatrix, int fromRow, int fromColumn, int toRow, int toColumn) {
-        // Validate if destination is out of bounds or starting point is out of bounds
-        if (!isValidPosition(gameMatrix, toRow, toColumn) || !isValidPosition(gameMatrix, fromRow, fromColumn)) {
-            return false;
-        }
-
-        // Validate if destination is a valid cell
-        if (!gameMatrix[toRow][toColumn]) {
-            return false;
-        }
-
-        // Check movement within the same row
-        if (fromRow == toRow) {
-            return Math.abs(toColumn - fromColumn) == 1;
-        }
-
-        // Check movement within the same column
-        if (fromColumn == toColumn) {
-            return Math.abs(toRow - fromRow) == 1;
-        }
-
+public class BoatMovementsAllPass {
+    public static boolean canTravelTo(boolean[][] map, int r1, int c1, int r2, int c2) {
+        if (r1 < 0 || r1 >= map.length || c1 < 0 || c1 >= map[0].length ||
+                r2 < 0 || r2 >= map.length || c2 < 0 || c2 >= map[0].length) return false;
+        if (r1 == r2 && c2 - c1 == 2) return map[r1][c1] && map[r1][c1 + 1] && map[r2][c2];
+        if ((Math.abs(r2 - r1) == 1 && c1 == c2) || (r1 == r2 && Math.abs(c2 - c1) == 1))
+            return map[r1][c1] && map[r2][c2];
         return false;
     }
 
-    private static boolean isValidPosition(boolean[][] matrix, int row, int column) {
-        return row >= 0 && column >= 0 && row < matrix.length && column < matrix[0].length;
-    }
 
     public static void main(String[] args) {
         boolean[][] gameMatrix = {
-                { false, true, true, false, false, false },
-                { true, true, true, false, false, false },
-                { true, true, true, true, true, true },
-                { false, true, true, false, true, true },
-                { false, true, true, true, false, true },
-                { false, false, false, false, false, false }
+                {false, true,  true,  false, false, false},
+                {true,  true,  true,  false, false, false},
+                {true,  true,  true,  true,  true,  true},
+                {false, true,  true,  false, true,  true},
+                {false, true,  true,  true,  false, true},
+                {false, false, false, false, false, false},
         };
 
-        System.out.println(canTravelTo(gameMatrix, 3, 2, 2, 2) ? "true" : "false"); // true, Valid move
-        System.out.println(canTravelTo(gameMatrix, 3, 2, 3, 4) ? "true" : "false"); // false, Can't travel through land
-        System.out.println(canTravelTo(gameMatrix, 3, 2, 5, 2) ? "true" : "false"); // false, Out of bounds
+        System.out.println(canTravelTo(gameMatrix, 3, 2, 2, 2)); // true, Valid move
+        System.out.println(canTravelTo(gameMatrix, 3, 2, 3, 4)); // false, Can't travel through land
+        System.out.println(canTravelTo(gameMatrix, 3, 2, 5, 2)); // false, Out of bounds
     }
 }
